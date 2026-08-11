@@ -1,0 +1,35 @@
+AllCops:
+  TargetRubyVersion: 3.2
+
+Layout/LeadingCommentSpace:
+  AllowRBSInlineAnnotation: true
+  AllowSteepAnnotation: true
+
+Lint/MissingSuper:
+  AllowedParentClasses:
+    - "Result"
+
+Metrics/ClassLength:
+  Exclude:
+    - "test/**/*"
+
+Naming/MethodParameterName:
+  AllowedNames:
+    - "t"
+    - "e"
+    - "f"
+
+Style/AccessModifierDeclarations:
+  EnforcedStyle: "inline"
+
+Style/StringLiterals:
+  EnforcedStyle: "double_quotes"
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: "double_quotes"
+
+Style/SymbolArray:
+  EnforcedStyle: "brackets"
+
+Style/SymbolProc:
+  Enabled: false

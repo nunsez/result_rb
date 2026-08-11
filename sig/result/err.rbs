@@ -1,0 +1,51 @@
+# resolve-type-names: false
+
+class ::Result
+  class Err[E]
+    @e: E
+
+    private attr_reader e: E
+
+    def initialize: (E e) -> void
+
+    def deconstruct: () -> ::Array[untyped]
+
+    def deconstruct_keys: (untyped keys) -> untyped
+
+    def and: [U] { (untyped) -> (::Result::Ok[U] | ::Result::Err[E]) } -> self
+
+    def err: () -> E
+
+    def expect: (::String msg) -> bot
+
+    def expect_err: (::String msg) -> E
+
+    def inspect_ok: () { (untyped) -> void } -> self
+
+    def inspect_err: () { (E) -> void } -> self
+
+    def err?: () -> true
+
+    def err_and?: () { (E) -> bool } -> bool
+
+    def ok?: () -> false
+
+    def ok_and?: () { (untyped) -> bool } -> false
+
+    def map: [U] { (untyped) -> U } -> self
+
+    def map_err: [F] { (E) -> F } -> ::Result::Err[F]
+
+    def map_or: [U] (U default) { (untyped) -> U } -> U
+
+    def ok: () -> nil
+
+    def or: [T, F] () { (E) -> (::Result::Ok[T] | ::Result::Err[F]) } -> (::Result::Ok[T] | ::Result::Err[F])
+
+    def unwrap: () -> bot
+
+    def unwrap_err: () -> E
+
+    def unwrap_or: [T] () { (E) -> T } -> T
+  end
+end
