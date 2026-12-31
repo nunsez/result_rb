@@ -23,6 +23,24 @@ gem install result --source https://github.com/nunsez/result_rb
 
 Then `require "result"` in your code.
 
+### With Spinel (`spin`)
+
+If your project is built with [Spinel](https://github.com/matz/spinel) and its
+`spin` tool, add the package from git:
+
+```sh
+spin add result --git https://github.com/nunsez/result_rb
+```
+
+For a local checkout, use a path dependency instead:
+
+```sh
+spin add result --path ../result_rb
+```
+
+`spin add` updates `spin.toml` and `spin.lock`; `require "result"` then resolves
+in code built with `spin run`, `spin build`, or `spin test`.
+
 ## Usage
 
 Build a result with either of the two variants:
