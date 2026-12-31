@@ -10,21 +10,9 @@ class Result
       @t = t
     end
 
-    def deconstruct
-      if t.respond_to?(:deconstruct) # steep:ignore NoMethod
-        t.deconstruct # steep:ignore NoMethod
-      else
-        [t]
-      end
-    end
+    def deconstruct = [t]
 
-    def deconstruct_keys(keys)
-      if t.respond_to?(:deconstruct_keys) # steep:ignore NoMethod
-        t.deconstruct_keys(keys) # steep:ignore NoMethod
-      else
-        {}
-      end
-    end
+    def deconstruct_keys(_keys) = {}
 
     def inspect = "#<Result::Ok(#{t.inspect})>" # steep:ignore NoMethod
 
@@ -38,7 +26,10 @@ class Result
       raise StandardError, "#{msg}: #{t}"
     end
 
-    def inspect_ok = tap { yield(t) }
+    def inspect_ok
+      yield(t)
+      self
+    end
 
     def inspect_err = self
 
@@ -48,7 +39,7 @@ class Result
 
     def ok? = true
 
-    def ok_and? = yield(t)
+    def ok_and? = !!yield(t)
 
     def map = Ok.new(yield(t))
 

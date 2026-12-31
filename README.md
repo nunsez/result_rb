@@ -74,6 +74,18 @@ result.ok                     # value or nil
 result.err                    # error or nil
 ```
 
+The recovery methods differ in what they ignore and what they return:
+
+- `unwrap_or` extracts the value from `Ok` and ignores its block; on `Err` it
+  calls the block with the error and returns the block result.
+- `map_or(default)` calls its block on `Ok` and ignores `default`; on `Err` it
+  returns `default` and ignores the block.
+- `or` returns `Ok` unchanged; on `Err` it calls the block with the error to
+  produce a replacement `Result`.
+
+The predicate combinators `ok_and?` and `err_and?` always return a strict
+boolean (`true` or `false`), coercing a truthy/falsy block result with `!!`.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run

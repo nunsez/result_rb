@@ -1,5 +1,3 @@
-# resolve-type-names: false
-
 class ::Result
   class Err[E]
     @e: E
@@ -8,11 +6,11 @@ class ::Result
 
     def initialize: (E e) -> void
 
-    def deconstruct: () -> ::Array[untyped]
+    def deconstruct: () -> ::Array[E]
 
-    def deconstruct_keys: (untyped keys) -> untyped
+    def deconstruct_keys: (::Array[::Symbol]? keys) -> ::Hash[::Symbol, untyped]
 
-    def and: [U] { (untyped) -> (::Result::Ok[U] | ::Result::Err[E]) } -> self
+    def and: () ?{ (?) -> void } -> self
 
     def err: () -> E
 
@@ -20,32 +18,32 @@ class ::Result
 
     def expect_err: (::String msg) -> E
 
-    def inspect_ok: () { (untyped) -> void } -> self
+    def inspect_ok: () ?{ (?) -> void } -> self
 
     def inspect_err: () { (E) -> void } -> self
 
     def err?: () -> true
 
-    def err_and?: () { (E) -> bool } -> bool
+    def err_and?: () { (E) -> untyped } -> bool
 
     def ok?: () -> false
 
-    def ok_and?: () { (untyped) -> bool } -> false
+    def ok_and?: () ?{ (?) -> void } -> false
 
-    def map: [U] { (untyped) -> U } -> self
+    def map: () ?{ (?) -> void } -> self
 
     def map_err: [F] { (E) -> F } -> ::Result::Err[F]
 
-    def map_or: [U] (U default) { (untyped) -> U } -> U
+    def map_or: [U] (U default) ?{ (?) -> void } -> U
 
     def ok: () -> nil
 
-    def or: [T, F] () { (E) -> (::Result::Ok[T] | ::Result::Err[F]) } -> (::Result::Ok[T] | ::Result::Err[F])
+    def or: [T, F] { (E) -> ::Result::result[T, F] } -> ::Result::result[T, F]
 
     def unwrap: () -> bot
 
     def unwrap_err: () -> E
 
-    def unwrap_or: [T] () { (E) -> T } -> T
+    def unwrap_or: [T] { (E) -> T } -> T
   end
 end

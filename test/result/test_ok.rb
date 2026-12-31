@@ -5,6 +5,15 @@ require "test_helper"
 class TestOk < Minitest::Test
   include Result::Mixin
 
+  def test_pattern_matches_wrapped_array_as_single_value
+    result = Ok([1, 2])
+    assert_pattern { result => Ok([1, 2]) }
+  end
+
+  def test_deconstruct_keys_is_empty
+    assert_equal({}, Ok(1).deconstruct_keys(nil))
+  end
+
   # -- and --
   def test_and_maps_value_to_result
     result = Ok(2).and { |v| Ok(v * 2) }
@@ -79,6 +88,11 @@ class TestOk < Minitest::Test
   def test_ok_and_with_falsy_block
     result = Ok(5).ok_and? { _1.negative? }
     refute result
+  end
+
+  def test_ok_and_returns_strict_boolean
+    assert_equal true, Ok(5).ok_and? { "truthy" }
+    assert_equal false, Ok(5).ok_and? { nil }
   end
 
   # -- map --

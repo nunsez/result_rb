@@ -1,10 +1,8 @@
-# resolve-type-names: false
-
 class ::Result
   module Mixin
-    Ok: singleton(::Result::Ok)[untyped]
+    Ok: singleton(::Result::Ok)
 
-    Err: singleton(::Result::Err)[untyped]
+    Err: singleton(::Result::Err)
 
     module Constructors
       def Ok: [T] (T t) -> ::Result::Ok[T]

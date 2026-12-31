@@ -5,6 +5,15 @@ require "test_helper"
 class TestErr < Minitest::Test
   include Result::Mixin
 
+  def test_pattern_matches_wrapped_array_as_single_value
+    result = Err([1, 2])
+    assert_pattern { result => Err([1, 2]) }
+  end
+
+  def test_deconstruct_keys_is_empty
+    assert_equal({}, Err(1).deconstruct_keys(nil))
+  end
+
   # -- and --
   def test_and_returns_self_without_yield
     result = Err("boom").and { Ok(1) }
@@ -74,6 +83,11 @@ class TestErr < Minitest::Test
     result = Err("boom").ok_and? { yielded = true }
     refute result
     refute yielded
+  end
+
+  def test_err_and_returns_strict_boolean
+    assert_equal true, Err(5).err_and? { "truthy" }
+    assert_equal false, Err(5).err_and? { nil }
   end
 
   # -- map --

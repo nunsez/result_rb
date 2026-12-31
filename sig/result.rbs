@@ -1,4 +1,3 @@
-# resolve-type-names: false
-
 class ::Result
+  type result[T, E] = ::Result::Ok[T] | ::Result::Err[E]
 end

@@ -1,5 +1,3 @@
-# resolve-type-names: false
-
 class ::Result
   VERSION: ::String
 end

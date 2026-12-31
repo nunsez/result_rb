@@ -10,21 +10,9 @@ class Result
       @e = e
     end
 
-    def deconstruct
-      if e.respond_to?(:deconstruct) # steep:ignore NoMethod
-        e.deconstruct # steep:ignore NoMethod
-      else
-        [e]
-      end
-    end
+    def deconstruct = [e]
 
-    def deconstruct_keys(keys)
-      if e.respond_to?(:deconstruct_keys) # steep:ignore NoMethod
-        e.deconstruct_keys(keys) # steep:ignore NoMethod
-      else
-        {}
-      end
-    end
+    def deconstruct_keys(_keys) = {}
 
     def inspect = "#<Result::Err(#{e.inspect})>" # steep:ignore NoMethod
 
@@ -40,11 +28,14 @@ class Result
 
     def inspect_ok = self
 
-    def inspect_err = tap { yield(e) }
+    def inspect_err
+      yield(e)
+      self
+    end
 
     def err? = true
 
-    def err_and? = yield(e)
+    def err_and? = !!yield(e)
 
     def ok? = false
 
