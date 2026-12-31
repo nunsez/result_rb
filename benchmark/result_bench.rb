@@ -62,7 +62,7 @@ measure("predicates (ok?+err?+and?)", N) do
     r = Result::Ok.new(i)
     acc += 1 if r.ok?
     acc += 1 if !r.err?
-    acc += 1 if r.ok_and? { |v| v > 0 }
+    acc += 1 if r.ok_and? { |v| v.positive? }
     i += 1
   end
   acc

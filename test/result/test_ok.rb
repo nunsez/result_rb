@@ -91,8 +91,8 @@ class TestOk < Minitest::Test
   end
 
   def test_ok_and_returns_strict_boolean
-    assert_equal true, Ok(5).ok_and? { "truthy" }
-    assert_equal false, Ok(5).ok_and? { nil }
+    assert_equal(true, Ok(5).ok_and? { "truthy" })
+    assert_equal(false, Ok(5).ok_and? { nil })
   end
 
   # -- map --

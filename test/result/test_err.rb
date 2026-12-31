@@ -86,8 +86,8 @@ class TestErr < Minitest::Test
   end
 
   def test_err_and_returns_strict_boolean
-    assert_equal true, Err(5).err_and? { "truthy" }
-    assert_equal false, Err(5).err_and? { nil }
+    assert_equal(true, Err(5).err_and? { "truthy" })
+    assert_equal(false, Err(5).err_and? { nil })
   end
 
   # -- map --
