@@ -1,3 +1,6 @@
+plugins:
+  - rubocop-disable_syntax
+
 AllCops:
   TargetRubyVersion: 3.2
 
@@ -21,6 +24,19 @@ Naming/MethodParameterName:
 
 Style/AccessModifierDeclarations:
   EnforcedStyle: "inline"
+
+Style/DisableSyntax:
+  DisableSyntax:
+    - unless
+    - and_or_not
+    - until
+    - percent_literals
+
+Style/NegatedIf:
+  Enabled: false
+
+Style/NegatedUnless:
+  Enabled: false
 
 Style/StringLiterals:
   EnforcedStyle: "double_quotes"

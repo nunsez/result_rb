@@ -4,12 +4,12 @@ require_relative "../lib/result"
 
 N = (ARGV[0] || "1000000").to_i
 
-def measure(name, n)
+def measure(name, count)
   t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   acc = yield
   elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
   ms = (elapsed * 1000).round(2)
-  ops = (n / elapsed).round
+  ops = (count / elapsed).round
   puts "#{name}: #{ms} ms, #{ops} ops/s (acc=#{acc})"
 end
 
